@@ -1,0 +1,32 @@
+﻿@using RealEstateBlazor.Services
+@inject PropertyService PropertyService
+@page "/property/{id:int}"
+@using RealEstateBlazor.Models
+
+<h2>Emlak Detayı</h2>
+
+@if (property == null)
+{
+    <p>İlan bulunamadı.</p>
+}
+else
+{
+    <div class="property-card">
+        <h3>@property.Title</h3>
+        <p>@property.City / @property.District</p>
+        <p><strong>Fiyat:</strong> @property.Price TL</p>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    Property? property;
+
+    protected override void OnInitialized()
+    {
+        property = PropertyService.GetById(id);
+    }
+
+}

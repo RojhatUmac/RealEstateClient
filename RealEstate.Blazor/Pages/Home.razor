@@ -1,0 +1,35 @@
+﻿@page "/"
+@inject RealEstateBlazor.Services.HouseService HouseService
+@using RealEstateBlazor.Models
+@using RealEstateBlazor.Services
+@inject HouseService HouseService
+
+
+<h3>Emlak İlanları</h3>
+
+@if (houses.Count == 0)
+{
+    <p>Yükleniyor...</p>
+}
+else
+{
+    <ul>
+        @foreach (var house in houses)
+        {
+            <li>
+                <strong>@house.Title</strong><br />
+                @house.City / @house.District<br />
+                @house.RoomCount + 1 oda – @house.SquareMeter m²
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    List<House> houses = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        houses = await HouseService.GetAll();
+    }
+}

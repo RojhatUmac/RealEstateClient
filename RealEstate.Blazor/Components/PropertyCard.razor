@@ -1,0 +1,20 @@
+﻿@namespace RealEstateBlazor.Components
+@using RealEstateBlazor.Models
+
+<div class="property-card">
+    <h3>@Property.Title</h3>
+    <p>@Property.City / @Property.District</p>
+    <div class="property-price">
+        @Property.Price.ToString("N0") TL
+    </div>
+
+
+    <NavLink href="@($"/property/{Property.Id}")">
+        Detay
+    </NavLink>
+</div>
+
+@code {
+    [Parameter]
+    public Property Property { get; set; } = default!;
+}

@@ -1,0 +1,56 @@
+﻿@page "/register"
+
+<h3>Register</h3>
+
+<div class="register-form">
+    <input placeholder="Ad Soyad"
+           @bind="fullName" />
+
+    <input placeholder="Email"
+           @bind="email" />
+
+    <input placeholder="Şifre"
+           type="password"
+           @bind="password" />
+
+    <input placeholder="Şifre Tekrar"
+           type="password"
+           @bind="confirmPassword" />
+
+    <button @onclick="HandleRegister">
+        Kayıt Ol
+    </button>
+</div>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
+
+@code {
+    string fullName = "";
+    string email = "";
+    string password = "";
+    string confirmPassword = "";
+    string message = "";
+
+    void HandleRegister()
+    {
+        if (string.IsNullOrWhiteSpace(fullName) ||
+            string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(password) ||
+            string.IsNullOrWhiteSpace(confirmPassword))
+        {
+            message = "Tüm alanlar zorunlu";
+            return;
+        }
+
+        if (password != confirmPassword)
+        {
+            message = "Şifreler uyuşmuyor";
+            return;
+        }
+
+        message = $"Kayıt denendi: {email}";
+    }
+}

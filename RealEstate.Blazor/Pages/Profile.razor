@@ -1,0 +1,22 @@
+﻿@page "/profile"
+@using RealEstateBlazor.Services
+
+@inject AuthService AuthService
+
+@if (!isLoggedIn)
+{
+    <p>Yetkisiz</p>
+}
+else
+{
+    <h3>Profil</h3>
+}
+
+@code {
+    bool isLoggedIn;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoggedIn = await AuthService.IsLoggedIn();
+    }
+}

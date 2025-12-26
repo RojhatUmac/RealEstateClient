@@ -1,0 +1,25 @@
+﻿@page "/satilik"
+
+@using RealEstateBlazor.Models
+@using RealEstateBlazor.Services
+@using RealEstateBlazor.Components
+
+@inject PropertyService PropertyService
+
+<h1>Satılık İlanlar</h1>
+
+<div class="property-list">
+    @foreach (var item in properties)
+    {
+        <PropertyCard Property="item" />
+    }
+</div>
+
+@code {
+    List<Property> properties = new();
+
+    protected override void OnInitialized()
+    {
+        properties = PropertyService.GetForSale();
+    }
+}

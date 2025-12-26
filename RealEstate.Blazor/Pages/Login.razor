@@ -1,0 +1,28 @@
+﻿@using RealEstateBlazor.Services
+@inject AuthService Auth
+@inject NavigationManager Nav
+
+<h3>Login</h3>
+
+<input @bind="email" placeholder="Email" />
+<input type="password" @bind="password" placeholder="Password" />
+
+<button @onclick="HandleLogin">Login</button>
+
+<p>@error</p>
+
+@code {
+    string email = "";
+    string password = "";
+    string error = "";
+
+    async Task HandleLogin()
+    {
+        var success = await Auth.Login(email, password);
+
+        if (success)
+            Nav.NavigateTo("/");
+        else
+            error = "Login failed";
+    }
+}
